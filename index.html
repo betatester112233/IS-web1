@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Matching & Prompt Guide - เครื่องมือ AI เหมาะกับทุกสายงาน</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN สำหรับ Vector Logos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header / Banner Section -->
+    <header class="py-12 border-b border-slate-800 text-center px-4 bg-slate-900/50 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-purple-600/10 to-emerald-600/10 blur-3xl -z-10"></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-emerald-400 mb-4">
+            AI Directory for Professionals
+        </h1>
+        <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto">
+            คู่มือรวมเครื่องมือ AI ยอดนิยม แยกตามสายงาน 6 ประเภท พร้อมฟังก์ชัน ปุ่มทดลองใช้ทันที และตัวอย่าง Prompt ภาษาไทยที่ใช้ได้จริง
+        </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-10 flex-1 w-full">
+        
+        <!-- Category Filter Buttons (6 Categories) -->
+        <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-10" id="filter-buttons">
+            <button onclick="filterCategory('all')" class="btn-filter px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-500 transition shadow-lg shadow-blue-500/20 text-sm">ทั้งหมด</button>
+            <button onclick="filterCategory('dev')" class="btn-filter px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 hover:text-white transition text-sm">1. พัฒนาซอฟต์แวร์</button>
+            <button onclick="filterCategory('marketing')" class="btn-filter px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 hover:text-white transition text-sm">2. การตลาด & คอนเทนต์</button>
+            <button onclick="filterCategory('design')" class="btn-filter px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 hover:text-white transition text-sm">3. งานออกแบบ & กราฟิก</button>
+            <button onclick="filterCategory('business')" class="btn-filter px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 hover:text-white transition text-sm">4. บริหารธุรกิจ & เอกสาร</button>
+            <button onclick="filterCategory('data')" class="btn-filter px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 hover:text-white transition text-sm">5. วิเคราะห์ข้อมูล & วิจัย</button>
+            <button onclick="filterCategory('media')" class="btn-filter px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 hover:text-white transition text-sm">6. วิดีโอ & เสียง</button>
+        </div>
+
+        <!-- AI Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="ai-cards">
+
+            <!-- 1. Dev Category: GitHub Copilot -->
+            <div class="card ai-item dev bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-blue-500/50 transition duration-300 shadow-lg">
+                <div class="h-44 bg-slate-950 flex items-center justify-center p-6 border-b border-slate-800">
+                    <i class="fa-brands fa-github text-6xl text-white"></i>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <span class="text-xs text-blue-400 font-semibold uppercase tracking-wider mb-2">1. พัฒนาซอฟต์แวร์ & โค้ดดิ้ง</span>
+                    <h3 class="text-2xl font-bold text-white mb-3">GitHub Copilot</h3>
+                    <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                        <strong>รายละเอียด:</strong> ผู้ช่วยเขียนโค้ดอัตโนมัติ (AI Pair Programmer) รองรับการเขียนโค้ดหลายภาษา ช่วยเติมโค้ดอัตโนมัติ เขียน Unit Test และช่วยดีบั๊กใน IDE อย่าง VS Code หรือ JetBrains
+                    </p>
+                    <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 mb-6">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-emerald-400 font-semibold">💡 ตัวอย่าง Prompt การใช้งาน:</span>
+                            <button onclick="copyPrompt('prompt-1', this)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded transition">คัดลอก</button>
+                        </div>
+                        <p id="prompt-1" class="text-xs text-slate-300 font-mono italic leading-relaxed">
+                            "// Create an Express.js API endpoint for user registration with bcrypt password hashing, JWT token generation, and PostgreSQL query."
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://github.com/features/copilot" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition text-sm">
+                            <span>ทดลองใช้งาน AI ตัวนี้</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Marketing Category: ChatGPT -->
+            <div class="card ai-item marketing bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-blue-500/50 transition duration-300 shadow-lg">
+                <div class="h-44 bg-slate-950 flex items-center justify-center p-6 border-b border-slate-800">
+                    <svg class="w-16 h-16 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.47 4.47 0 0 1-.535-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 8.6656a4.4606 4.4606 0 0 1 2.3455-1.9727V12.16a.7665.7665 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1687a.0757.0757 0 0 1-.071 0l-4.8303-2.7913A4.4944 4.4944 0 0 1 2.3408 8.6656zm16.0963 3.8558l-5.8428-3.3685 2.0202-1.1686a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.4642a.7901.7901 0 0 0-.4022-.6942zm2.0107-3.0231l-.142-.0852-4.7735-2.7582a.7712.7712 0 0 0-.7806 0L8.9089 9.9983V7.6659a.0804.0804 0 0 1 .0332-.0615l4.8445-2.796a4.4992 4.4992 0 0 1 6.6758 4.6859zM12 10.355l2.8436 1.6416v3.2832L12 16.9214l-2.8436-1.6416v-3.2832z"/></svg>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider mb-2">2. การตลาด & คอนเทนต์</span>
+                    <h3 class="text-2xl font-bold text-white mb-3">ChatGPT (OpenAI)</h3>
+                    <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                        <strong>รายละเอียด:</strong> AI ประมวลผลภาษาธรรมชาติรอบด้าน เหมาะสำหรับสร้างสรรค์เนื้อหา วางแผนแคมเปญการตลาด เขียนโพสต์โซเชียลมีเดีย สรุปบทความ และคิดไอเดียเปิดตัวสินค้า
+                    </p>
+                    <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 mb-6">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-emerald-400 font-semibold">💡 ตัวอย่าง Prompt การใช้งาน:</span>
+                            <button onclick="copyPrompt('prompt-2', this)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded transition">คัดลอก</button>
+                        </div>
+                        <p id="prompt-2" class="text-xs text-slate-300 font-mono italic leading-relaxed">
+                            "ช่วยวางตารางคอนเทนต์ Facebook 1 สัปดาห์ สำหรับโปรโมตคลินิกทันตกรรม เน้นกลุ่มพนักงานออฟฟิศ พร้อมระบุ Hook, เนื้อหาหลัก และ Call to Action ในแต่ละวัน"
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://chatgpt.com/" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition text-sm">
+                            <span>ทดลองใช้งาน AI ตัวนี้</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Design Category: Midjourney -->
+            <div class="card ai-item design bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-blue-500/50 transition duration-300 shadow-lg">
+                <div class="h-44 bg-slate-950 flex items-center justify-center p-6 border-b border-slate-800">
+                    <span class="text-4xl font-extrabold text-white tracking-widest border-2 border-white px-4 py-2 rounded">MJ</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <span class="text-xs text-purple-400 font-semibold uppercase tracking-wider mb-2">3. งานออกแบบ & กราฟิก</span>
+                    <h3 class="text-2xl font-bold text-white mb-3">Midjourney</h3>
+                    <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                        <strong>รายละเอียด:</strong> AI เจนภาพระดับมืออาชีพ สร้างภาพถ่าย สมจริง งานเวกเตอร์ Mockup ผลิตภัณฑ์ และ Moodboard สำหรับงานออกแบบกราฟิกและโฆษณาด้วยความคมชัดสูง
+                    </p>
+                    <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 mb-6">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-emerald-400 font-semibold">💡 ตัวอย่าง Prompt การใช้งาน:</span>
+                            <button onclick="copyPrompt('prompt-3', this)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded transition">คัดลอก</button>
+                        </div>
+                        <p id="prompt-3" class="text-xs text-slate-300 font-mono italic leading-relaxed">
+                            "Minimalist organic skincare glass bottle mockup, studio soft lighting, pastel background, photorealistic, 8k resolution --ar 16:9 --v 6.0"
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://www.midjourney.com/" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition text-sm">
+                            <span>ทดลองใช้งาน AI ตัวนี้</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Business Category: Claude -->
+            <div class="card ai-item business bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-blue-500/50 transition duration-300 shadow-lg">
+                <div class="h-44 bg-slate-950 flex items-center justify-center p-6 border-b border-slate-800">
+                    <span class="text-4xl font-serif font-bold text-amber-500 bg-amber-500/10 px-6 py-2 rounded-xl border border-amber-500/20">Claude</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <span class="text-xs text-amber-400 font-semibold uppercase tracking-wider mb-2">4. บริหารธุรกิจ & เอกสาร</span>
+                    <h3 class="text-2xl font-bold text-white mb-3">Claude (Anthropic)</h3>
+                    <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                        <strong>รายละเอียด:</strong> AI เด่นด้านการอ่าน วิเคราะห์ และสรุปเอกสารขนาดยาว เช่น รายงานการประชุม สัญญา สรุปนโยบาย หรือสร้างเค้าโครงการนำเสนออย่างเป็นธรรมชาติและเป็นทางการ
+                    </p>
+                    <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 mb-6">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-emerald-400 font-semibold">💡 ตัวอย่าง Prompt การใช้งาน:</span>
+                            <button onclick="copyPrompt('prompt-4', this)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded transition">คัดลอก</button>
+                        </div>
+                        <p id="prompt-4" class="text-xs text-slate-300 font-mono italic leading-relaxed">
+                            "ช่วยสรุปสาระสำคัญ ประเด็นความเสี่ยง และข้อเสนอแนะในการดำเนินการจากเอกสารรายงานประจำปี PDF ฉบับนี้ ออกมาเป็นหัวข้อย่อยสำหรับนำเสนอผู้บริหาร"
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://claude.ai/" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition text-sm">
+                            <span>ทดลองใช้งาน AI ตัวนี้</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Data Category: Perplexity AI -->
+            <div class="card ai-item data bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-blue-500/50 transition duration-300 shadow-lg">
+                <div class="h-44 bg-slate-950 flex items-center justify-center p-6 border-b border-slate-800">
+                    <!-- Perplexity SVG Icon -->
+                    <svg class="w-16 h-16 text-teal-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 6v12l8 4 8-4V6l-8-4zm6 13.75l-6 3-6-3V7.25l6-3 6 3v8.5zM12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <span class="text-xs text-rose-400 font-semibold uppercase tracking-wider mb-2">5. วิเคราะห์ข้อมูล & วิจัย</span>
+                    <h3 class="text-2xl font-bold text-white mb-3">Perplexity AI</h3>
+                    <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                        <strong>รายละเอียด:</strong> AI Search Engine สำหรับการค้นคว้าและวิจัยข้อมูลแบบอัปเดต Real-time พร้อมแสดงแหล่งอ้างอิง (Citations) ที่เชื่อถือได้ แม่นยำ และรวดเร็ว
+                    </p>
+                    <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 mb-6">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-emerald-400 font-semibold">💡 ตัวอย่าง Prompt การใช้งาน:</span>
+                            <button onclick="copyPrompt('prompt-5', this)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded transition">คัดลอก</button>
+                        </div>
+                        <p id="prompt-5" class="text-xs text-slate-300 font-mono italic leading-relaxed">
+                            "รวบรวมแนวโน้มตลาด (Market Trends) ของธุรกิจรถยนต์ไฟฟ้า (EV) ในเอเชียตะวันออกเฉียงใต้ในปี 2026 พร้อมสถิติและอ้างอิงแหล่งที่มาอย่างชัดเจน"
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://www.perplexity.ai/" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition text-sm">
+                            <span>ทดลองใช้งาน AI ตัวนี้</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Media Category: Runway Gen-2 -->
+            <div class="card ai-item media bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-blue-500/50 transition duration-300 shadow-lg">
+                <div class="h-44 bg-slate-950 flex items-center justify-center p-6 border-b border-slate-800">
+                    <!-- Runway Custom Brand Logo -->
+                    <div class="flex items-center gap-2 font-bold text-3xl tracking-tighter text-white">
+                        <span class="bg-cyan-500 text-slate-950 px-2 py-0.5 rounded">RUN</span>WAY
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <span class="text-xs text-cyan-400 font-semibold uppercase tracking-wider mb-2">6. ตัดต่อวิดีโอ & เสียง</span>
+                    <h3 class="text-2xl font-bold text-white mb-3">Runway (Gen-2)</h3>
+                    <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                        <strong>รายละเอียด:</strong> AI สร้างวิดีโอคุณภาพสูงจากข้อความหรือภาพถ่าย (Text/Image to Video) ช่วยขยายวิดีโอ ลบวัตถุที่ไม่ต้องการออกจากฉาก และสร้างเอฟเฟกต์ภาพเคลื่อนไหว
+                    </p>
+                    <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 mb-6">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-emerald-400 font-semibold">💡 ตัวอย่าง Prompt การใช้งาน:</span>
+                            <button onclick="copyPrompt('prompt-6', this)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded transition">คัดลอก</button>
+                        </div>
+                        <p id="prompt-6" class="text-xs text-slate-300 font-mono italic leading-relaxed">
+                            "Cinematic slow-motion shot of hot espresso pouring into a clear glass cup, morning natural light, 4k quality, highly detailed"
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a href="https://runwayml.com/" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition text-sm">
+                            <span>ทดลองใช้งาน AI ตัวนี้</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-6 text-center text-slate-500 text-xs bg-slate-950">
+        <p>© 2026 AI Directory Guide. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Filter System & Copy Function -->
+    <script>
+        function filterCategory(category) {
+            const cards = document.querySelectorAll('.ai-item');
+            const buttons = document.querySelectorAll('.btn-filter');
+
+            // Reset button styles
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-500/20');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            // Set active button style
+            event.currentTarget.classList.remove('bg-slate-800', 'text-slate-300');
+            event.currentTarget.classList.add('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-500/20');
+
+            // Show/Hide Cards
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function copyPrompt(id, btn) {
+            const text = document.getElementById(id).innerText.replace(/^"|"$/g, '');
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerText;
+                btn.innerText = 'คัดลอกแล้ว!';
+                btn.classList.add('bg-emerald-600', 'text-white');
+                setTimeout(() => {
+                    btn.innerText = orig;
+                    btn.classList.remove('bg-emerald-600', 'text-white');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
